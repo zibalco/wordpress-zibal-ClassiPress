@@ -313,8 +313,8 @@ function zibal_app_gateway_load() {
 		update_post_meta( $order_id, '_checked', 'no' );
 		
 		$Amount = intval($amount);
-		if ( strtolower($order_currency) == strtolower('IRR') || strtolower($order_currency) == strtolower('RIAL') )
-				$Amount = $Amount/10;
+		if ( strtolower($order_currency) == strtolower('IRT') || strtolower($order_currency) == strtolower('تومان') )
+				$Amount = $Amount * 10;
 			
 		$MerchantID = $options["merchant"];
 		$Description = 'پرداخت به شماره سفارش : '.$order_id.' | پرداخت کننده : '.($recipient->display_name ? $recipient->display_name : $recipient->user_email);
@@ -414,8 +414,8 @@ function zibal_app_gateway_load() {
 	
 		
 		$Amount = intval($amount);
-		if ( strtolower($order_currency) == strtolower('IRR') || strtolower($order_currency) == strtolower('RIAL') )
-				$Amount = $Amount/10;
+		if ( strtolower($order_currency) == strtolower('IRT') || strtolower($order_currency) == strtolower('تومان') )
+				$Amount = $Amount * 10;
 			
 		$pay_Status = get_post_meta( $order_id, '_pay_Status', true ) ? get_post_meta( $order_id, '_pay_Status', true ) : '';
 		$pay_trackId = get_post_meta( $order_id, '_zibal_trackId', true ) ? get_post_meta( $order_id, '_zibal_trackId', true ) : '';
